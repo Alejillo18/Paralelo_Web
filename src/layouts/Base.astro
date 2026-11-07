@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+
+const base = Astro.site;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
+const canonical = base && !noindex ? new URL(Astro.url.pathname, base).href : undefined;
+const ogImage = base ? new URL(`${basePath}/og.jpg`, base).href : undefined;
+
+const sameAs = [site.instagram ? `https://instagram.com/${site.instagram}` : null].filter(Boolean);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Paralelo Estudio Creativo',
+  description: site.description,
+  ...(canonical ? { url: canonical } : {}),
+  ...(ogImage ? { image: ogImage } : {}),
+  areaServed: site.areas.map((name) => ({ '@type': 'City', name })),
+  address: { '@type': 'PostalAddress', addressLocality: 'La Falda', addressRegion: 'Córdoba', addressCountry: 'AR' },
+  knowsAbout: ['Marketing digital', 'Fotografía profesional', 'Producción audiovisual', 'Desarrollo web'],
+  ...(site.email ? { email: site.email } : {}),
+  ...(sameAs.length ? { sameAs } : {}),
+};
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href={`${basePath}/favicon.svg`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Paralelo Estudio Creativo" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={site.title} />
+    <meta name="twitter:description" content={site.description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Activa los estados "ocultos para animar" solo si hay JS y el usuario no pidió menos movimiento -->
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <slot />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

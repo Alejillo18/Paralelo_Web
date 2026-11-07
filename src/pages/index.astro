@@ -1,0 +1,386 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import { site } from '../config/site';
+
+import logo from '../assets/logo-paralelo-blanco.png';
+import puente from '../assets/puente-drone.jpg';
+import iglesia from '../assets/iglesia-noche.jpg';
+import indumentaria from '../assets/indumentaria.jpg';
+import pizzaCaja from '../assets/pizza-caja.jpg';
+import ruta from '../assets/ruta-moto.jpg';
+import pizzaChef from '../assets/pizza-chef.jpg';
+
+const sectores = [
+  {
+    n: '01',
+    t: 'Audiovisual',
+    d: 'Planificación y producción de piezas en video originales y contenidos dinámicos.',
+  },
+  {
+    n: '02',
+    t: 'Marketing y Diagnóstico',
+    d: 'Análisis de marca, estrategias de posicionamiento y gestión de redes.',
+  },
+  { n: '03', t: 'Fotografía', d: 'Producción de imágenes profesionales.' },
+  {
+    n: '04',
+    t: 'Analítica y Sitios Web',
+    d: 'Desarrollo digital, optimización de plataformas y medición de resultados.',
+  },
+];
+
+const puntos = [
+  'Estrategia de marketing',
+  'Producción audiovisual propia',
+  'Fotografía profesional',
+  'Creación de contenido',
+  'Desarrollo web',
+  'Posicionamiento digital',
+];
+
+const whatsappHref = site.whatsapp
+  ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola Paralelo, quiero consultar por un proyecto.')}`
+  : '';
+const instagramHref = site.instagram ? `https://instagram.com/${site.instagram}` : '';
+const emailHref = site.email ? `mailto:${site.email}` : '';
+const hayCanales = Boolean(whatsappHref || instagramHref || emailHref);
+const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cámaras'];
+---
+
+<Base>
+  <Header />
+
+  <main id="contenido">
+    <!-- INICIO -->
+    <section class="hero" id="inicio">
+      <svg class="hero-lineas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M700 -20 L120 1020"></path>
+        <path pathLength="1" d="M790 -20 L210 1020"></path>
+        <path pathLength="1" d="M960 80 L640 1020"></path>
+        <path pathLength="1" d="M300 -20 L-120 760"></path>
+      </svg>
+
+      <div class="wrap">
+        <h1 data-reveal data-hero>
+          <Image
+            class="hero-logo"
+            src={logo}
+            alt="Paralelo Estudio Creativo"
+            widths={[360, 640, 822]}
+            sizes="(max-width: 700px) 80vw, 640px"
+            loading="eager"
+            format="webp"
+          />
+        </h1>
+        <p class="hero-tag" data-reveal data-hero>{site.tagline}</p>
+        <div class="hero-cta" data-reveal data-hero>
+          <a class="btn lleno" href="#contacto">Hablemos de tu marca</a>
+          <a class="btn" href="#trabajos">Ver trabajos</a>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+
+    <div class="franjas" aria-hidden="true"></div>
+
+    <!-- SOBRE -->
+    <section class="sobre" id="sobre">
+      <div class="cruz" style="top: 40px; right: 4vw;" aria-hidden="true"></div>
+      <div class="wrap grid">
+        <div class="cuerpo">
+          <p class="eyebrow" data-reveal>Sobre Paralelo</p>
+          <h2 data-reveal>Creatividad que se distingue</h2>
+          <p class="lead" data-reveal>
+            Paralelo es un estudio creativo que combina marketing, fotografía y producción audiovisual para
+            desarrollar propuestas de comunicación visual con identidad propia.
+          </p>
+          <p class="suave" data-reveal>
+            Su trabajo se caracteriza por una mirada creativa y una estética visual profesional, buscando
+            alejarse de los formatos publicitarios convencionales y generar contenido que logre captar la
+            atención y diferenciar a cada marca.
+          </p>
+        </div>
+        <div class="marco" data-reveal>
+          <Image
+            src={puente}
+            alt="Vista aérea con drone de un puente en arco sobre un lago entre sierras, con una lancha en el agua"
+            widths={[480, 800, 1013]}
+            sizes="(max-width: 960px) 92vw, 520px"
+            format="webp"
+            quality={78}
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="servicios" id="servicios">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Estructura e integración</p>
+        <h2 data-reveal>Todo en un mismo estudio</h2>
+        <p class="lead suave" data-reveal style="margin-bottom: clamp(40px, 6vw, 72px);">
+          Paralelo trasciende el concepto de una productora audiovisual tradicional: acompaña de forma integral
+          a cada cliente combinando creatividad, comunicación y estrategia para potenciar la identidad de su
+          marca.
+        </p>
+
+        {
+          sectores.map((s) => (
+            <article class="sector">
+              <span class="num">{s.n}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </article>
+          ))
+        }
+
+        <p class="nota" data-reveal>
+          El estudio mantiene la flexibilidad de incorporar nuevas áreas, como diseño gráfico, según las
+          necesidades de cada proyecto.
+        </p>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAL -->
+    <section class="dif" id="diferencial">
+      <div class="wrap grid">
+        <div>
+          <p class="eyebrow" data-reveal>Diferencial</p>
+          <h2 data-reveal>Un equipo propio, sin terceros</h2>
+          <p class="lead" data-reveal style="margin-top: 28px;">
+            Paralelo busca conocer la esencia de cada marca para desarrollar propuestas personalizadas, con una
+            intención clara y una comunicación que genere respuestas en el público.
+          </p>
+        </div>
+        <div>
+          <p class="suave" data-reveal style="margin-bottom: 28px;">
+            Integrar distintas áreas desde un mismo equipo permite acompañar a las marcas en sus distintas
+            etapas de crecimiento, con un trabajo integral y sin depender de servicios tercerizados.
+          </p>
+          <ul class="puntos">
+            {puntos.map((p) => <li data-reveal>{p}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUBROS -->
+    <section class="rubros" id="rubros">
+      <div class="wrap">
+        <div class="cabeza">
+          <div>
+            <p class="eyebrow" data-reveal>Público y rubros</p>
+            <h2 data-reveal>Para quién trabajamos</h2>
+          </div>
+          <p data-reveal>
+            Emprendimientos y empresas de La Falda, localidades vecinas, Villa Carlos Paz y Córdoba capital que
+            buscan fortalecer su presencia y comunicación digital.
+          </p>
+        </div>
+
+        <div class="tarjetas">
+          <article class="tarjeta" data-reveal>
+            <svg class="ico" viewBox="0 0 54 54" aria-hidden="true">
+              <path d="M5 36 L9 27 Q10 23 14 23 H40 Q44 23 45 27 L49 36 V42 H5 Z M14 23 L18 14 H36 L40 23 M5 36 H49 M12 30 h4 M38 30 h4"></path>
+              <circle cx="15" cy="43" r="4"></circle>
+              <circle cx="39" cy="43" r="4"></circle>
+            </svg>
+            <div>
+              <h3>Concesionarios</h3>
+              <p>Imagen y video que ponen en valor cada unidad y la identidad de la marca.</p>
+            </div>
+          </article>
+          <article class="tarjeta" data-reveal>
+            <svg class="ico" viewBox="0 0 54 54" aria-hidden="true">
+              <path d="M6 28 L27 10 L48 28 M12 24 V46 H42 V24 M23 46 V34 H31 V46"></path>
+            </svg>
+            <div>
+              <h3>Alojamientos turísticos</h3>
+              <p>Fotografía, drone y contenido que muestran el lugar y la experiencia de alojarse ahí.</p>
+            </div>
+          </article>
+          <article class="tarjeta" data-reveal>
+            <svg class="ico" viewBox="0 0 54 54" aria-hidden="true">
+              <path
+                d="M10 46 V10 H30 V46 M30 22 H44 V46 M16 18 h8 M16 26 h8 M16 34 h8 M34 30 h6 M34 38 h6 M4 46 H50"
+              ></path>
+            </svg>
+            <div>
+              <h3>Inmobiliarias</h3>
+              <p>Producción visual profesional para presentar propiedades y desarrollos.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="abierto" data-reveal>
+          Además, Paralelo mantiene una propuesta abierta a distintos rubros y proyectos que requieran servicios
+          creativos, fotográficos y de marketing.
+        </p>
+      </div>
+    </section>
+
+    <!-- TRABAJOS -->
+    <section class="trabajos" id="trabajos">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Dirección fotográfica</p>
+        <h2 data-reveal>Imágenes con identidad</h2>
+        <p class="intro" data-reveal>
+          La composición, la iluminación y la elección de los encuadres cumplen un papel fundamental. Cada
+          imagen acompaña el concepto y el mensaje de la marca, e incorporamos drones para sumar tomas aéreas
+          con nuevas perspectivas.
+        </p>
+
+        <div class="galeria">
+          <figure class="foto f1">
+            <Image
+              src={puente}
+              alt="Toma aérea de un puente en arco sobre un lago, con una lancha dejando estela"
+              widths={[480, 800, 1013]}
+              sizes="(max-width: 700px) 92vw, 40vw"
+              format="webp"
+              quality={78}
+            />
+            <figcaption>Fotografía aérea con drone</figcaption>
+          </figure>
+          <figure class="foto f2">
+            <Image
+              src={pizzaChef}
+              alt="Pizzero mostrando una pizza recién horneada con albahaca"
+              widths={[480, 800]}
+              sizes="(max-width: 700px) 46vw, 30vw"
+              format="webp"
+              quality={78}
+            />
+            <figcaption>Gastronomía</figcaption>
+          </figure>
+          <figure class="foto f3">
+            <Image
+              src={indumentaria}
+              alt="Conjunto de remera, short y medias negros sobre fondo oscuro"
+              widths={[360, 540]}
+              sizes="(max-width: 700px) 46vw, 24vw"
+              format="webp"
+              quality={78}
+            />
+            <figcaption>Producto e indumentaria</figcaption>
+          </figure>
+          <figure class="foto f4">
+            <Image
+              src={iglesia}
+              alt="Iglesia iluminada de noche vista desde el aire"
+              widths={[480, 800, 960]}
+              sizes="(max-width: 700px) 46vw, 38vw"
+              format="webp"
+              quality={78}
+            />
+            <figcaption>Arquitectura nocturna</figcaption>
+          </figure>
+          <figure class="foto f5">
+            <Image
+              src={ruta}
+              alt="Motociclista detenido en un camino de montaña con vista a las sierras"
+              widths={[480, 800]}
+              sizes="(max-width: 700px) 46vw, 32vw"
+              format="webp"
+              quality={78}
+            />
+            <figcaption>Turismo y paisaje</figcaption>
+          </figure>
+          <figure class="foto f6">
+            <Image
+              src={pizzaCaja}
+              alt="Manos compartiendo una pizza en una caja con papel a cuadros"
+              widths={[360, 540]}
+              sizes="(max-width: 700px) 46vw, 18vw"
+              format="webp"
+              quality={78}
+            />
+            <figcaption>Contenido de marca</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="franjas" aria-hidden="true"></div>
+
+    <!-- INSTAGRAM -->
+    <section class="insta" id="instagram">
+      <div class="wrap">
+        <div class="texto">
+          <p class="eyebrow" data-reveal>Instagram</p>
+          <h2 data-reveal>Nuestro canal principal</h2>
+          <p class="suave" data-reveal>
+            Compartimos los trabajos realizados con cada cliente, el resultado de las producciones y los
+            proyectos desarrollados. También publicamos contenido detrás de cámaras para mostrar el proceso
+            creativo y la participación de cada integrante del equipo.
+          </p>
+          {
+            instagramHref && (
+              <p data-reveal>
+                <a class="btn" href={instagramHref} target="_blank" rel="noopener">
+                  Seguinos @{site.instagram}
+                </a>
+              </p>
+            )
+          }
+        </div>
+      </div>
+      <div class="marquesina" aria-hidden="true">
+        <div class="pista">
+          {[...marquesina, ...marquesina, ...marquesina, ...marquesina].map((m) => <span>{m}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Contacto</p>
+        <h2 data-reveal>Cada marca, una forma propia de distinguirse</h2>
+        <p class="lead" data-reveal>
+          Contanos qué querés comunicar y armamos una propuesta a la medida de tu proyecto.
+        </p>
+        {
+          hayCanales ? (
+            <div class="canales" data-reveal>
+              {whatsappHref && (
+                <a class="btn lleno" href={whatsappHref} target="_blank" rel="noopener">
+                  WhatsApp
+                </a>
+              )}
+              {instagramHref && (
+                <a class="btn" href={instagramHref} target="_blank" rel="noopener">
+                  Instagram
+                </a>
+              )}
+              {emailHref && (
+                <a class="btn" href={emailHref}>
+                  Email
+                </a>
+              )}
+            </div>
+          ) : (
+            <p class="suave" data-reveal>
+              Muy pronto, nuestros canales de contacto.
+            </p>
+          )
+        }
+        <p class="zonas" data-reveal>{site.areas.join('  ·  ')}</p>
+      </div>
+    </section>
+  </main>
+
+  <button class="arriba" type="button" aria-label="Volver al inicio de la página">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 V5 M5 12 L12 5 L19 12"></path></svg>
+  </button>
+
+  <footer class="footer">
+    <div class="wrap">
+      <Image src={logo} alt="Paralelo Estudio Creativo" width={150} format="webp" />
+      <p>© {new Date().getFullYear()} Paralelo Estudio Creativo · La Falda, Córdoba, Argentina</p>
+    </div>
+  </footer>
+</Base>

@@ -1,0 +1,30 @@
+---
+const links = [
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#rubros', label: 'Rubros' },
+  { href: '#trabajos', label: 'Trabajos' },
+];
+---
+
+<div class="progreso" aria-hidden="true"><span></span><span></span></div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Paralelo Estudio Creativo, ir al inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M36 8 L16 56 M50 8 L30 56" stroke="#fff" stroke-width="4" fill="none"></path>
+      </svg>
+      <span>Paralelo</span>
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a class="btn" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
