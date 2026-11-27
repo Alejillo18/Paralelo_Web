@@ -179,8 +179,8 @@ const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cáma
             <h2 data-reveal>Para quién trabajamos</h2>
           </div>
           <p data-reveal>
-            Emprendimientos y empresas de La Falda, localidades vecinas, Villa Carlos Paz y Córdoba capital que
-            buscan fortalecer su presencia y comunicación digital.
+            Emprendimientos y empresas de La Falda y de todo el Valle de Punilla que buscan fortalecer su
+            presencia y comunicación digital.
           </p>
         </div>
 
@@ -217,6 +217,23 @@ const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cáma
             </div>
           </article>
         </div>
+
+        {
+          site.clientes.length > 0 && (
+            <div class="clientes" data-reveal>
+              <p class="eyebrow">Marcas con las que trabajamos</p>
+              <ul>
+                {site.clientes.map((u) => (
+                  <li>
+                    <a href={`https://www.instagram.com/${u}/`} target="_blank" rel="noopener">
+                      @{u}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
 
         <p class="abierto" data-reveal>
           Además, Paralelo mantiene una propuesta abierta a distintos rubros y proyectos que requieran servicios

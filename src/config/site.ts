@@ -2,11 +2,20 @@
 export const site = {
   name: 'Paralelo',
   tagline: 'Creatividad que se distingue',
-  title: 'Paralelo Estudio Creativo | Marketing, fotografía y video en La Falda, Córdoba',
+  title: 'Paralelo Estudio Creativo | Fotografía y video en Punilla',
   description:
-    'Paralelo es un estudio creativo de La Falda, Córdoba, que combina marketing, fotografía profesional y producción audiovisual para marcas, concesionarios, alojamientos turísticos e inmobiliarias.',
+    'Estudio creativo de La Falda que trabaja en todo el Valle de Punilla: fotografía gastronómica y de indumentaria, tomas con dron, video y marketing para marcas, inmobiliarias y alojamientos.',
   locale: 'es-AR',
-  areas: ['La Falda', 'Villa Carlos Paz', 'Córdoba'],
+  areas: ['La Falda', 'Valle de Punilla'],
+
+  // Clientes con permiso para mostrarse (usuario de Instagram sin @).
+  clientes: [
+    'puerta9indumentaria',
+    'acbox_tallerdemotos',
+    'basilico.pizzeriait',
+    'rossiinmobiliaria',
+    'lasdostorres_',
+  ],
 
   // Canales de contacto. Dejar vacío ('') lo que todavía no exista:
   // el botón correspondiente aparece solo cuando se completa.

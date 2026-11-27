@@ -20,9 +20,18 @@ const jsonLd = {
   description: site.description,
   ...(canonical ? { url: canonical } : {}),
   ...(ogImage ? { image: ogImage } : {}),
-  areaServed: site.areas.map((name) => ({ '@type': 'City', name })),
+  areaServed: [
+    { '@type': 'City', name: 'La Falda' },
+    { '@type': 'AdministrativeArea', name: 'Valle de Punilla, Córdoba, Argentina' },
+  ],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
   address: { '@type': 'PostalAddress', addressLocality: 'La Falda', addressRegion: 'Córdoba', addressCountry: 'AR' },
-  knowsAbout: ['Marketing digital', 'Fotografía profesional', 'Producción audiovisual', 'Desarrollo web'],
+  knowsAbout: ['Fotografía gastronómica', 'Fotografía de indumentaria', 'Fotografía y video con dron', 'Producción audiovisual', 'Marketing digital'],
   ...(site.email ? { email: site.email } : {}),
   ...(sameAs.length ? { sameAs } : {}),
 };
