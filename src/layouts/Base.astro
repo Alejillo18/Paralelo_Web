@@ -32,7 +32,6 @@ const jsonLd = {
   },
   address: { '@type': 'PostalAddress', addressLocality: 'La Falda', addressRegion: 'Córdoba', addressCountry: 'AR' },
   knowsAbout: ['Fotografía gastronómica', 'Fotografía de indumentaria', 'Fotografía y video con dron', 'Producción audiovisual', 'Marketing digital'],
-  ...(site.email ? { email: site.email } : {}),
   ...(sameAs.length ? { sameAs } : {}),
 };
 ---

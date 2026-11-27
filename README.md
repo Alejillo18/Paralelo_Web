@@ -18,7 +18,7 @@ Requiere Node 20 o superior.
 
 | Qué | Dónde |
 | --- | --- |
-| WhatsApp, Instagram, email, textos SEO, zonas | `src/config/site.ts` |
+| WhatsApp, Instagram, LinkedIn, clientes, textos SEO, zonas | `src/config/site.ts` |
 | Secciones y textos | `src/pages/index.astro` |
 | Colores, tipografías y estilos | `src/styles/global.css` (variables al inicio) |
 | Animaciones de scroll | `src/scripts/motion.ts` |

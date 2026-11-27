@@ -17,10 +17,12 @@ export const site = {
     'lasdostorres_',
   ],
 
-  // Canales de contacto. Dejar vacío ('') lo que todavía no exista:
-  // el botón correspondiente aparece solo cuando se completa.
-  whatsapp: '', // formato internacional sin signos, ej: 5493548XXXXXX
+  // Canales de contacto. Lo que quede vacío no se muestra.
+  // WhatsApp: uno por persona. Número en formato internacional sin signos (54 9 + código de área + número).
+  whatsapp: [
+    { nombre: 'Dylan', numero: '5493548632984' },
+    { nombre: 'Nahuel', numero: '5493548401701' },
+  ],
   instagram: 'paralelo.ec', // usuario sin @
   linkedin: 'https://www.linkedin.com/company/paralelo-estudio-creativo/',
-  email: '', // ej: contacto@tudominio.com
 };

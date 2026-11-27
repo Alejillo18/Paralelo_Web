@@ -40,15 +40,11 @@ const puntos = [
   'Posicionamiento digital',
 ];
 
-const whatsappHref = site.whatsapp
-  ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola Paralelo, quiero consultar por un proyecto.')}`
-  : '';
+const mensaje = encodeURIComponent('Hola, quiero consultar por un proyecto con Paralelo.');
+const whatsapps = site.whatsapp.map((w) => ({ nombre: w.nombre, href: `https://wa.me/${w.numero}?text=${mensaje}` }));
 const instagramHref = site.instagram ? `https://instagram.com/${site.instagram}` : '';
 const linkedinHref = site.linkedin || '';
-const emailHref = site.email ? `mailto:${site.email}` : '';
-const hayCanales = Boolean(whatsappHref || instagramHref || linkedinHref || emailHref);
-// El primer canal disponible es el botón principal (relleno)
-const primero = whatsappHref ? 'whatsapp' : instagramHref ? 'instagram' : linkedinHref ? 'linkedin' : 'email';
+const hayCanales = Boolean(whatsapps.length || instagramHref || linkedinHref);
 const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cámaras'];
 ---
 
@@ -395,24 +391,19 @@ const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cáma
         {
           hayCanales ? (
             <div class="canales" data-reveal>
-              {whatsappHref && (
-                <a class="btn lleno" href={whatsappHref} target="_blank" rel="noopener">
-                  WhatsApp
+              {whatsapps.map((w) => (
+                <a class="btn lleno" href={w.href} target="_blank" rel="noopener">
+                  WhatsApp {w.nombre}
                 </a>
-              )}
+              ))}
               {instagramHref && (
-                <a class={primero === 'instagram' ? 'btn lleno' : 'btn'} href={instagramHref} target="_blank" rel="noopener me">
+                <a class="btn" href={instagramHref} target="_blank" rel="noopener me">
                   Instagram
                 </a>
               )}
               {linkedinHref && (
-                <a class={primero === 'linkedin' ? 'btn lleno' : 'btn'} href={linkedinHref} target="_blank" rel="noopener me">
+                <a class="btn" href={linkedinHref} target="_blank" rel="noopener me">
                   LinkedIn
-                </a>
-              )}
-              {emailHref && (
-                <a class={primero === 'email' ? 'btn lleno' : 'btn'} href={emailHref}>
-                  Email
                 </a>
               )}
             </div>
@@ -437,7 +428,6 @@ const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cáma
       <nav class="redes" aria-label="Redes sociales">
         {instagramHref && <a href={instagramHref} target="_blank" rel="noopener me">Instagram</a>}
         {linkedinHref && <a href={linkedinHref} target="_blank" rel="noopener me">LinkedIn</a>}
-        {emailHref && <a href={emailHref}>Email</a>}
       </nav>
       <p>© {new Date().getFullYear()} Paralelo Estudio Creativo · La Falda, Córdoba, Argentina</p>
     </div>
