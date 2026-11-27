@@ -18,10 +18,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Si el repositorio se llama <usuario>.github.io, cambiar BASE_PATH a '/'
-      SITE_URL: https://${{ github.repository_owner }}.github.io
-      BASE_PATH: /${{ github.event.repository.name }}
-      # Mientras sea una versión de prueba: que Google no la indexe
+      # Dominio propio: el sitio vive en la raíz
+      SITE_URL: https://paraleloestudio.com.ar
+      BASE_PATH: /
+      # Mientras 'true', Google no indexa. Pasar a 'false' (o borrar la línea) al lanzar.
       PUBLIC_NOINDEX: 'true'
     steps:
       - uses: actions/checkout@v4
