@@ -21,8 +21,8 @@ jobs:
       # Dominio propio: el sitio vive en la raíz
       SITE_URL: https://paraleloestudio.com.ar
       BASE_PATH: /
-      # Mientras 'true', Google no indexa. Pasar a 'false' (o borrar la línea) al lanzar.
-      PUBLIC_NOINDEX: 'true'
+      # 'false' = Google puede indexar el sitio. Poner 'true' para ocultarlo.
+      PUBLIC_NOINDEX: 'false'
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3
