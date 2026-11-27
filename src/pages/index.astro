@@ -44,8 +44,11 @@ const whatsappHref = site.whatsapp
   ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola Paralelo, quiero consultar por un proyecto.')}`
   : '';
 const instagramHref = site.instagram ? `https://instagram.com/${site.instagram}` : '';
+const linkedinHref = site.linkedin || '';
 const emailHref = site.email ? `mailto:${site.email}` : '';
-const hayCanales = Boolean(whatsappHref || instagramHref || emailHref);
+const hayCanales = Boolean(whatsappHref || instagramHref || linkedinHref || emailHref);
+// El primer canal disponible es el botón principal (relleno)
+const primero = whatsappHref ? 'whatsapp' : instagramHref ? 'instagram' : linkedinHref ? 'linkedin' : 'email';
 const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cámaras'];
 ---
 
@@ -352,12 +355,17 @@ const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cáma
                 </a>
               )}
               {instagramHref && (
-                <a class="btn" href={instagramHref} target="_blank" rel="noopener">
+                <a class={primero === 'instagram' ? 'btn lleno' : 'btn'} href={instagramHref} target="_blank" rel="noopener me">
                   Instagram
                 </a>
               )}
+              {linkedinHref && (
+                <a class={primero === 'linkedin' ? 'btn lleno' : 'btn'} href={linkedinHref} target="_blank" rel="noopener me">
+                  LinkedIn
+                </a>
+              )}
               {emailHref && (
-                <a class="btn" href={emailHref}>
+                <a class={primero === 'email' ? 'btn lleno' : 'btn'} href={emailHref}>
                   Email
                 </a>
               )}
@@ -380,6 +388,11 @@ const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cáma
   <footer class="footer">
     <div class="wrap">
       <Image src={logo} alt="Paralelo Estudio Creativo" width={150} format="webp" />
+      <nav class="redes" aria-label="Redes sociales">
+        {instagramHref && <a href={instagramHref} target="_blank" rel="noopener me">Instagram</a>}
+        {linkedinHref && <a href={linkedinHref} target="_blank" rel="noopener me">LinkedIn</a>}
+        {emailHref && <a href={emailHref}>Email</a>}
+      </nav>
       <p>© {new Date().getFullYear()} Paralelo Estudio Creativo · La Falda, Córdoba, Argentina</p>
     </div>
   </footer>

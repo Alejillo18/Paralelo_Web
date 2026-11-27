@@ -8,7 +8,10 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
 const canonical = base && !noindex ? new URL(Astro.url.pathname, base).href : undefined;
 const ogImage = base ? new URL(`${basePath}/og.jpg`, base).href : undefined;
 
-const sameAs = [site.instagram ? `https://instagram.com/${site.instagram}` : null].filter(Boolean);
+const sameAs = [
+  site.instagram ? `https://www.instagram.com/${site.instagram}/` : null,
+  site.linkedin || null,
+].filter(Boolean);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -45,6 +48,9 @@ const jsonLd = {
     <meta property="og:description" content={site.description} />
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogImage && <meta property="og:image:alt" content="Logo de Paralelo Estudio Creativo sobre fondo negro" />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={site.title} />
     <meta name="twitter:description" content={site.description} />

@@ -8,8 +8,10 @@ export const site = {
   locale: 'es-AR',
   areas: ['La Falda', 'Villa Carlos Paz', 'Córdoba'],
 
-  // Canales de contacto. Dejar vacío ('') lo que todavía no exista.
+  // Canales de contacto. Dejar vacío ('') lo que todavía no exista:
+  // el botón correspondiente aparece solo cuando se completa.
   whatsapp: '', // formato internacional sin signos, ej: 5493548XXXXXX
-  instagram: '', // usuario sin @, ej: paralelo.estudio
-  email: '',
+  instagram: 'paralelo.ec', // usuario sin @
+  linkedin: 'https://www.linkedin.com/company/paralelo-estudio-creativo/',
+  email: '', // ej: contacto@tudominio.com
 };

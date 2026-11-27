@@ -765,6 +765,23 @@ h3 {
   width: 150px;
   height: auto;
 }
+.redes {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.redes a {
+  font-family: var(--f-variante);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  text-decoration: none;
+  padding-block: 8px;
+}
+.redes a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
 
 /* ---------- Botón volver arriba ---------- */
 .arriba {

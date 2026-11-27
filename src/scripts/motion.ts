@@ -92,13 +92,41 @@ function initMotion() {
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
   });
 
-  // Revelado por lotes
-  ScrollTrigger.batch('[data-reveal]:not([data-hero])', {
-    start: 'top 88%',
-    once: true,
-    onEnter: (els) =>
-      gsap.to(els, { opacity: 1, y: 0, duration: 0.95, ease: 'power3.out', stagger: 0.12, overwrite: true }),
-  });
+  // Revelado al scroll. Se evalúa en cada scroll (y al cargar) en vez de depender de
+  // disparadores: así, si la persona recarga a mitad de página o salta al final
+  // (tecla Fin), todo lo que ya quedó atrás se muestra igual.
+  const HIDDEN = 'polygon(0 0, 0 0, 0 100%, 0 100%)';
+  const SHOWN = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
+  const textos = new Set(gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-hero])'));
+  const fotos = new Set(gsap.utils.toArray<HTMLElement>('.foto'));
+  gsap.set([...fotos], { clipPath: HIDDEN });
+
+  const barrer = () => {
+    const vh = window.innerHeight;
+    // Lo que ya quedó por encima de la pantalla se muestra al instante; lo visible, con animación.
+    const pendientes = [...textos].filter((el) => el.getBoundingClientRect().top < vh * 0.88);
+    if (pendientes.length) {
+      pendientes.forEach((el) => textos.delete(el));
+      const atras = pendientes.filter((el) => el.getBoundingClientRect().bottom < 0);
+      const vistos = pendientes.filter((el) => !atras.includes(el));
+      if (atras.length) gsap.set(atras, { opacity: 1, y: 0 });
+      if (vistos.length)
+        gsap.to(vistos, { opacity: 1, y: 0, duration: 0.95, ease: 'power3.out', stagger: 0.12, overwrite: 'auto' });
+    }
+    const fPend = [...fotos].filter((el) => el.getBoundingClientRect().top < vh * 0.9);
+    if (fPend.length) {
+      fPend.forEach((el) => fotos.delete(el));
+      const atras = fPend.filter((el) => el.getBoundingClientRect().bottom < 0);
+      const vistas = fPend.filter((el) => !atras.includes(el));
+      if (atras.length) gsap.set(atras, { clipPath: SHOWN });
+      if (vistas.length)
+        gsap.to(vistas, { clipPath: SHOWN, duration: 1.3, ease: 'power3.inOut', stagger: 0.1, overwrite: 'auto' });
+    }
+  };
+  window.addEventListener('scroll', barrer, { passive: true });
+  window.addEventListener('resize', barrer);
+  window.addEventListener('load', barrer);
+  barrer();
 
   // Servicios: se ilumina el sector que está al centro
   gsap.utils.toArray<HTMLElement>('.sector').forEach((el) => {
@@ -131,20 +159,6 @@ function initMotion() {
         scrollTrigger: { trigger: '.galeria', start: 'top bottom', end: 'bottom top', scrub: true },
       });
     });
-  });
-
-  // Fotos: se abren con un recorte diagonal
-  gsap.utils.toArray<HTMLElement>('.foto').forEach((f) => {
-    gsap.fromTo(
-      f,
-      { clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)' },
-      {
-        clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
-        duration: 1.3,
-        ease: 'power3.inOut',
-        scrollTrigger: { trigger: f, start: 'top 90%', once: true },
-      },
-    );
   });
 }
 
