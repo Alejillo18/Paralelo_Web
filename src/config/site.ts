@@ -24,5 +24,6 @@ export const site = {
     { nombre: 'Nahuel', numero: '5493548401701' },
   ],
   instagram: 'paralelo.ec', // usuario sin @
+  email: 'contacto.paraleloec@gmail.com',
   linkedin: 'https://www.linkedin.com/company/paralelo-estudio-creativo/',
 };

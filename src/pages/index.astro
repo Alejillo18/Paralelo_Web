@@ -44,7 +44,7 @@ const mensaje = encodeURIComponent('Hola, quiero consultar por un proyecto con P
 const whatsapps = site.whatsapp.map((w) => ({ nombre: w.nombre, href: `https://wa.me/${w.numero}?text=${mensaje}` }));
 const instagramHref = site.instagram ? `https://instagram.com/${site.instagram}` : '';
 const linkedinHref = site.linkedin || '';
-const hayCanales = Boolean(whatsapps.length || instagramHref || linkedinHref);
+const hayCanales = Boolean(whatsapps.length || instagramHref || linkedinHref || site.email);
 const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cámaras'];
 ---
 
@@ -406,6 +406,16 @@ const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cáma
                   LinkedIn
                 </a>
               )}
+              {site.email && (
+                <button
+                  type="button"
+                  class="btn btn-email"
+                  data-email={site.email}
+                  aria-label={`Copiar el email ${site.email}`}
+                >
+                  <span class="btn-email-texto" aria-live="polite">Email</span>
+                </button>
+              )}
             </div>
           ) : (
             <p class="suave" data-reveal>
@@ -433,3 +443,42 @@ const marquesina = ['Domingo Creativo', 'Jueves de contenido', 'Detrás de cáma
     </div>
   </footer>
 </Base>
+
+<script>
+  const botonesEmail = document.querySelectorAll<HTMLButtonElement>('.btn-email');
+
+  async function copiarTexto(texto: string) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch {
+      // Plan B para navegadores viejos o sin https
+      const t = document.createElement('textarea');
+      t.value = texto;
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      const ok = document.execCommand('copy');
+      t.remove();
+      return ok;
+    }
+  }
+
+  botonesEmail.forEach((btn) => {
+    const label = btn.querySelector<HTMLElement>('.btn-email-texto')!;
+    const original = label.textContent;
+    let timer: number;
+
+    btn.addEventListener('click', async () => {
+      const ok = await copiarTexto(btn.dataset.email ?? '');
+      label.textContent = ok ? '¡Copiado!' : 'No se pudo';
+      btn.classList.toggle('copiado', ok);
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = original;
+        btn.classList.remove('copiado');
+      }, 2000);
+    });
+  });
+</script>

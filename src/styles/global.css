@@ -737,6 +737,15 @@ h3 {
   justify-content: center;
   margin-top: 12px;
 }
+/* Botón Email (copia al portapapeles) */
+.btn-email {
+  cursor: pointer;
+  min-width: 190px; /* para que no cambie de ancho al decir "¡Copiado!" */
+}
+.btn-email.copiado {
+  background: var(--blanco);
+  color: var(--negro);
+}
 .zonas {
   margin-top: 10px;
   font-family: var(--f-variante);
